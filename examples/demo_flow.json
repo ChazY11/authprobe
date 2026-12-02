@@ -1,0 +1,42 @@
+{
+  "name": "minimal example (synthetic)",
+  "base_url": "https://your-app.example.com",
+  "sid_var": "sid",
+  "timeout": 15.0,
+  "steps": [
+    {
+      "name": "captcha",
+      "method": "GET",
+      "path": "/api/captcha?token={sid}",
+      "capture": {
+        "captcha_id": "json:data.id"
+      }
+    },
+    {
+      "name": "pubkey",
+      "method": "GET",
+      "path": "/api/key?token={sid}",
+      "capture": {
+        "pubkey": "json:publicKey"
+      }
+    },
+    {
+      "name": "login",
+      "method": "POST",
+      "path": "/api/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "json": {
+        "username": "{user}",
+        "password": "{password}",
+        "captchaId": "{captcha_id}",
+        "token": "{sid}"
+      },
+      "capture": {
+        "code": "json:errcode",
+        "message": "json:errmsg"
+      }
+    }
+  ]
+}

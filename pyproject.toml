@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "authprobe"
+version = "0.1.0"
+description = "Audit the anti-automation design of a login flow: is the state token actually verified, and how strong is the lockout policy"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ChazY11" }]
+keywords = ["security", "authentication", "appsec", "lockout", "audit"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6"]
+dev = ["pyyaml>=6", "pytest>=7", "pytest-cov>=4"]
+
+[project.scripts]
+authprobe = "authprobe.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ChazY11/authprobe"
+Repository = "https://github.com/ChazY11/authprobe"
+Issues = "https://github.com/ChazY11/authprobe/issues"
+
+[tool.setuptools.packages.find]
+include = ["authprobe*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
